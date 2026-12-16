@@ -75,6 +75,16 @@ jobs:
           NEXT_PUBLIC_STRIPE_ANNUAL_LINK: https://placeholder
           CI: "true"
 
+      # TEMP: 基準画像（linux）を作るための一時ステップ。作業環境ではブラウザを入れられないため、
+      # CI が書き出した actual 画像を base64 でログに出し、取り出して基準画像として登録する。登録後に消す。
+      - name: Dump missing snapshot actuals (temporary)
+        if: always()
+        run: |
+          find test-results -name '*-actual.png' -print0 2>/dev/null | while IFS= read -r -d '' f; do
+            base64 -w 0 "$f" | fold -w 40000 | sed "s|^|SNAPB64 $f |"
+            echo
+          done
+
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
