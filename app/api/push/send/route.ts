@@ -20,7 +20,7 @@
  * never blocks the rest of the send.
  *
  * Env vars required (server-side, never expose to client):
- *   VAPID_SUBJECT          e.g. "mailto:307239t777@gmail.com"
+ *   VAPID_SUBJECT          e.g. "mailto:toshiki.terasawa.jp@gmail.com"
  *   VAPID_PRIVATE_KEY      from `npx web-push generate-vapid-keys`
  *   NEXT_PUBLIC_VAPID_PUBLIC_KEY  (also needed server-side for setVapidDetails)
  *   ADMIN_EMAIL            admin user email

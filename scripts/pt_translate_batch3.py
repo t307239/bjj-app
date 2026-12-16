@@ -246,7 +246,7 @@ _t = {
     "ageGate.footer": "Exigido pela lei federal dos EUA \u00b7 bjj-app.net",
     "ageGate.blockedTitle": "Restri\u00e7\u00e3o de Idade",
     "ageGate.blockedBody": "O BJJ App \u00e9 projetado para usu\u00e1rios com 13 anos de idade ou mais. N\u00e3o podemos permitir acesso para usu\u00e1rios com menos de 13 anos (conformidade COPPA).",
-    "ageGate.blockedContact": "Se voc\u00ea acredita que isso \u00e9 um erro, pe\u00e7a a um pai ou respons\u00e1vel para nos contatar em 307239t777@gmail.com",
+    "ageGate.blockedContact": "Se voc\u00ea acredita que isso \u00e9 um erro, pe\u00e7a a um pai ou respons\u00e1vel para nos contatar em toshiki.terasawa.jp@gmail.com",
 
     # === install ===
     "install.ios": "Adicione \u00e0 Tela Inicial para usar como app!",
