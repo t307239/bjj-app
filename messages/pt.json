@@ -2501,5 +2501,24 @@
     "daysLeft": "🎁 {n} dias restantes no trial Pro",
     "subtitle": "Todos os recursos Pro liberados. Continue se gostar.",
     "upgradeCta": "Continuar"
+  },
+  "simulator": {
+    "title": "Simulador de Sparring",
+    "subtitle": "Leia a posição, escolha o movimento e veja o resultado.",
+    "playFree": "Jogar grátis",
+    "play": "Jogar",
+    "next": "Próximo",
+    "playAgain": "Jogar de novo",
+    "backToList": "Voltar aos cenários",
+    "outcome": {
+      "win": "Boa decisão",
+      "draw": "Neutro, poderia ser melhor",
+      "lose": "Decisão errada, aprenda com ela"
+    },
+    "offerTitle": "Desbloqueie todos os {n} cenários",
+    "offerBody": "Os outros cenários fazem parte do BJJ App Pro.",
+    "unlock": "Desbloquear todos",
+    "unlockSignIn": "Entre para desbloquear",
+    "offerNote": "Cancele quando quiser nas configurações da conta."
   }
 }
