@@ -96,8 +96,8 @@ export default async function TermsPage() {
             <p className="text-zinc-400 mb-3">{t("terms.subscription.p2")}</p>
             <p className="text-zinc-400 mb-3">
               {t("terms.subscription.p3_a")}{" "}
-              <a href="mailto:307239t777@gmail.com" className="text-emerald-400 hover:underline">
-                307239t777@gmail.com
+              <a href="mailto:toshiki.terasawa.jp@gmail.com" className="text-emerald-400 hover:underline">
+                toshiki.terasawa.jp@gmail.com
               </a>
               {t("terms.subscription.p3_b")}
             </p>
@@ -150,8 +150,8 @@ export default async function TermsPage() {
             </h2>
             <p className="text-zinc-400">
               {t("terms.contact_a")}{" "}
-              <a href="mailto:307239t777@gmail.com" className="text-emerald-400 hover:underline">
-                307239t777@gmail.com
+              <a href="mailto:toshiki.terasawa.jp@gmail.com" className="text-emerald-400 hover:underline">
+                toshiki.terasawa.jp@gmail.com
               </a>
               {t("terms.contact_b")}
             </p>

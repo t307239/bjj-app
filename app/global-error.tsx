@@ -74,7 +74,7 @@ export default function GlobalError({
           <p style={{ color: "#52525b", fontSize: "0.75rem", marginTop: "1.5rem" }}>
             If the problem persists,{" "}
             <a
-              href="mailto:307239t777@gmail.com?subject=BJJ App Error Report"
+              href="mailto:toshiki.terasawa.jp@gmail.com?subject=BJJ App Error Report"
               style={{ color: "#10B981", textDecoration: "underline" }}
             >
               contact us

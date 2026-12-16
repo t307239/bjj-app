@@ -69,7 +69,7 @@ export default function ErrorFallback({ error, reset, context }: ErrorFallbackPr
       <p className="text-zinc-600 text-xs mt-6">
         {t("error.contact")}{" "}
         <a
-          href="mailto:307239t777@gmail.com?subject=BJJ App Error Report"
+          href="mailto:toshiki.terasawa.jp@gmail.com?subject=BJJ App Error Report"
           className="text-emerald-500 hover:text-emerald-400 underline underline-offset-2 transition-colors"
         >
           {t("error.contactLink")}

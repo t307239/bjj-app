@@ -276,7 +276,7 @@ export default function AccountSection({ userId, supabase }: Props) {
         </a>
         <span className="text-zinc-700">|</span>
         <a
-          href="mailto:307239t777@gmail.com?subject=BJJ%20App%20Support"
+          href="mailto:toshiki.terasawa.jp@gmail.com?subject=BJJ%20App%20Support"
           className="hover:text-white transition-colors underline underline-offset-2"
         >
           {t("profile.contactSupport")}
