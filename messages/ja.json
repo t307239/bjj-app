@@ -2472,5 +2472,24 @@
     "daysLeft": "🎁 Pro お試し残り {n} 日",
     "subtitle": "全 Pro 機能利用中。気に入ったら継続を",
     "upgradeCta": "継続する"
+  },
+  "simulator": {
+    "title": "スパーリングシミュレーター",
+    "subtitle": "局面を読んで技を選び、どうなるかを確かめる。",
+    "playFree": "無料で解く",
+    "play": "解く",
+    "next": "次へ",
+    "playAgain": "もう一度",
+    "backToList": "一覧に戻る",
+    "outcome": {
+      "win": "よい判断",
+      "draw": "悪くはないが、もっとよい手がある",
+      "lose": "よくない判断。ここから学ぼう"
+    },
+    "offerTitle": "全{n}問を解く",
+    "offerBody": "残りの問題は BJJ App Pro で解けます。",
+    "unlock": "全問を解く",
+    "unlockSignIn": "ログインして全問を解く",
+    "offerNote": "解約はアカウント設定からいつでもできます。"
   }
 }
