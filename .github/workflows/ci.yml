@@ -113,10 +113,11 @@ jobs:
 
       - name: Run detect_hidden_bugs.py
         run: |
-          output=$(python3 scripts/detect_hidden_bugs.py --fix-hint 2>&1) || true
-          echo "$output"
-          # Fail only on CRITICAL findings
-          if echo "$output" | grep -q "CRITICAL"; then
+          python3 scripts/detect_hidden_bugs.py --fix-hint 2>&1 || true
+          # Fail only on CRITICAL findings.
+          # Why: 以前は出力を grep "CRITICAL" で判定していたが、集計行「🔴 CRITICAL: 0」にも
+          # 一致するため、CRITICAL が0件でも毎回失敗していた。--ci は CRITICAL 件数を終了コードで返す。
+          if ! python3 scripts/detect_hidden_bugs.py --ci > /dev/null 2>&1; then
             echo "::error::CRITICAL issues detected by detect_hidden_bugs.py"
             exit 1
           fi
