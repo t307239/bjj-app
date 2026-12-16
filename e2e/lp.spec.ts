@@ -52,7 +52,9 @@ test.describe("Landing Page", () => {
     const jsonLd = page.locator('script[type="application/ld+json"]');
     await expect(jsonLd.first()).toBeAttached();
     const content = await jsonLd.first().textContent();
-    expect(content).toContain("WebApplication");
+    // Why: LP の JSON-LD は SoftwareApplication（schema.org の正式な型）を出している。
+    // テストだけ古い WebApplication を期待していて、E2E が動くようになって初めて落ちた。
+    expect(content).toContain('"@type":"SoftwareApplication"');
   });
 
   // --- ナビゲーション ---
