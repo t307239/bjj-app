@@ -189,8 +189,8 @@ export default async function DPAPage() {
           <Section title={t("dpa.section8.title")}>
             <p>{t("dpa.section8.intro")}</p>
             <p className="mt-2">
-              <a href="mailto:307239t777@gmail.com" className="text-emerald-400 underline underline-offset-2">
-                307239t777@gmail.com
+              <a href="mailto:toshiki.terasawa.jp@gmail.com" className="text-emerald-400 underline underline-offset-2">
+                toshiki.terasawa.jp@gmail.com
               </a>
             </p>
           </Section>

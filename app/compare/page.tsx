@@ -114,7 +114,7 @@ const COPY = {
     ctaTitle: "BJJ App を試すなら",
     ctaSub: "Wiki と多言語が刺さるなら、30 秒で試せます。",
     ctaPrimary: "無料で始める →",
-    sourceNote: "※ 競合データは 2026年4月時点の各社公式サイトから引用。誤りがあれば 307239t777@gmail.com まで指摘ください。",
+    sourceNote: "※ 競合データは 2026年4月時点の各社公式サイトから引用。誤りがあれば toshiki.terasawa.jp@gmail.com まで指摘ください。",
   },
   pt: {
     backToApp: "Voltar ao início",
@@ -129,7 +129,7 @@ const COPY = {
     ctaTitle: "Para testar o BJJ App",
     ctaSub: "Se Wiki + multilíngue te atrai, 30 segundos pra testar.",
     ctaPrimary: "Começar grátis →",
-    sourceNote: "※ Dados dos concorrentes coletados em abril/2026 dos sites oficiais. Erros? Avise: 307239t777@gmail.com",
+    sourceNote: "※ Dados dos concorrentes coletados em abril/2026 dos sites oficiais. Erros? Avise: toshiki.terasawa.jp@gmail.com",
   },
   en: {
     backToApp: "Back to home",
@@ -144,7 +144,7 @@ const COPY = {
     ctaTitle: "If you want to try BJJ App",
     ctaSub: "If Wiki + multilingual matter to you, 30 seconds to try.",
     ctaPrimary: "Start for free →",
-    sourceNote: "※ Competitor data sourced April 2026 from each company's website. Spot an error? 307239t777@gmail.com",
+    sourceNote: "※ Competitor data sourced April 2026 from each company's website. Spot an error? toshiki.terasawa.jp@gmail.com",
   },
 } as const;
 

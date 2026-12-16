@@ -225,8 +225,8 @@ export default async function PrivacyPage() {
             <p className="text-zinc-400 mb-3">{t("privacy.children.p1")}</p>
             <p className="text-zinc-400 mb-3">
               {t("privacy.children.p2_a")}{" "}
-              <a href="mailto:307239t777@gmail.com" className="text-emerald-400 hover:underline">
-                307239t777@gmail.com
+              <a href="mailto:toshiki.terasawa.jp@gmail.com" className="text-emerald-400 hover:underline">
+                toshiki.terasawa.jp@gmail.com
               </a>
               {t("privacy.children.p2_b")}
             </p>
@@ -271,8 +271,8 @@ export default async function PrivacyPage() {
             </ul>
             <p className="text-zinc-400">
               {t("privacy.ccpa.outro_a")}{" "}
-              <a href="mailto:307239t777@gmail.com" className="text-emerald-400 hover:underline">
-                307239t777@gmail.com
+              <a href="mailto:toshiki.terasawa.jp@gmail.com" className="text-emerald-400 hover:underline">
+                toshiki.terasawa.jp@gmail.com
               </a>
               {t("privacy.ccpa.outro_b")}
             </p>
@@ -291,8 +291,8 @@ export default async function PrivacyPage() {
             </h2>
             <p className="text-zinc-400">
               {t("privacy.contact_a")}{" "}
-              <a href="mailto:307239t777@gmail.com" className="text-emerald-400 hover:underline">
-                307239t777@gmail.com
+              <a href="mailto:toshiki.terasawa.jp@gmail.com" className="text-emerald-400 hover:underline">
+                toshiki.terasawa.jp@gmail.com
               </a>
               {t("privacy.contact_b")}
             </p>

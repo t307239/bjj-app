@@ -306,7 +306,7 @@ export default async function ChangelogPage() {
           <p className="text-base text-white font-semibold mb-1">{c.suggestTitle}</p>
           <p className="text-sm text-zinc-400 mb-4">{c.suggestSub}</p>
           <a
-            href="mailto:307239t777@gmail.com?subject=BJJ%20App%20feature%20request"
+            href="mailto:toshiki.terasawa.jp@gmail.com?subject=BJJ%20App%20feature%20request"
             className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
           >
             {c.suggestCta}

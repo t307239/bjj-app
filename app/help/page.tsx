@@ -221,7 +221,7 @@ aria-hidden="true"                   className="w-4 h-4 text-zinc-500 shrink-0 t
               📩 {t("help.contactBtn")}
             </a>
             <a
-              href="mailto:307239t777@gmail.com?subject=BJJ%20App%20Support"
+              href="mailto:toshiki.terasawa.jp@gmail.com?subject=BJJ%20App%20Support"
               className="text-sm text-zinc-400 hover:text-zinc-200 underline underline-offset-2"
             >
               {t("help.contactDirectMail") || "メールで直接問い合わせ"}

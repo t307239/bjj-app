@@ -198,7 +198,7 @@ def translate_batch(genai, en_content: dict, target_lang: str) -> dict:
 CRITICAL RULES:
 - Preserve EXACT JSON structure and all keys (do NOT add/remove keys)
 - Keep technical terms accurately (GDPR, CCPA, COPPA, RLS, OAuth, PostgreSQL, AWS, Supabase, Stripe, Vercel, Pro)
-- Email addresses (307239t777@gmail.com) MUST stay unchanged
+- Email addresses (toshiki.terasawa.jp@gmail.com) MUST stay unchanged
 - Currency notation, dates ("April 2026"), and numbers stay unchanged
 - Maintain formal/legal tone appropriate for a privacy policy
 - Em-dashes (—) and arrows (→) preserved as-is
@@ -398,9 +398,9 @@ TOKUSHOHO_STRINGS = {
     "values": {
         "sellerVal": "Toshiki Terasawa (寺澤としき) — Sole Proprietor",
         "personInChargeVal": "Toshiki Terasawa (寺澤としき)",
-        "addressVal": "Disclosed without delay upon request. Please contact 307239t777@gmail.com",
+        "addressVal": "Disclosed without delay upon request. Please contact toshiki.terasawa.jp@gmail.com",
         "addressNote": "個人事業主のため、請求があった場合に遅滞なく開示いたします。",
-        "phoneVal": "Disclosed without delay upon request. Please contact 307239t777@gmail.com",
+        "phoneVal": "Disclosed without delay upon request. Please contact toshiki.terasawa.jp@gmail.com",
         "phoneNote": "個人事業主のため、請求があった場合に遅滞なく開示いたします。",
         "product1": "BJJ App Pro — Monthly subscription for advanced training analytics",
         "product2": "BJJ App Gym Starter — Monthly subscription for academy management (up to 50 students)",
@@ -413,7 +413,7 @@ TOKUSHOHO_STRINGS = {
         "paymentTimingVal": "First charge upon subscription signup. Subsequent charges on the same date each month (auto-renewal).",
         "serviceDeliveryVal": "Immediately upon completion of payment. Pro features become accessible within your account.",
         "cancellation1": "Cancellation: You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of the current billing period.",
-        "cancellation2": "Refund: Refund requests are accepted within 7 days of the initial charge only. Contact 307239t777@gmail.com with your account email.",
+        "cancellation2": "Refund: Refund requests are accepted within 7 days of the initial charge only. Contact toshiki.terasawa.jp@gmail.com with your account email.",
         "cancellation3": "No refund is available for subsequent monthly charges after the initial 7-day window.",
         "cancellation4": "No partial-month refunds are provided upon cancellation.",
         "autoRenewalVal": "Subscriptions are automatically renewed each month. To avoid the next charge, cancel at least 24 hours before your next billing date.",

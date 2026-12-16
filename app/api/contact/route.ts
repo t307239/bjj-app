@@ -27,7 +27,7 @@ import { createRateLimiter } from "@/lib/rateLimit";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY ?? "";
 const FROM_EMAIL = process.env.EMAIL_FROM ?? "noreply@bjj-app.net";
-const OWNER_EMAIL = process.env.OWNER_EMAIL ?? "307239t777@gmail.com";
+const OWNER_EMAIL = process.env.OWNER_EMAIL ?? "toshiki.terasawa.jp@gmail.com";
 
 // Rate limit: 5 per IP per 10 min — stricter than gym-waitlist (5/10min)
 // because contact form is more spam-prone than waitlist signup

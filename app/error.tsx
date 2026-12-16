@@ -67,7 +67,7 @@ export default function Error({
       <p className="text-xs text-zinc-500 mt-6">
         {t("error.contact")}{" "}
         <a
-          href="mailto:307239t777@gmail.com?subject=BJJ App Error Report"
+          href="mailto:toshiki.terasawa.jp@gmail.com?subject=BJJ App Error Report"
           className="text-emerald-500 underline"
         >
           {t("error.contactLink")}

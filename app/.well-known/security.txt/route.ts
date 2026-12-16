@@ -11,7 +11,7 @@
 
 import { NextResponse } from "next/server";
 
-const CONTACT_EMAIL = "307239t777@gmail.com";
+const CONTACT_EMAIL = "toshiki.terasawa.jp@gmail.com";
 const EXPIRES = "2027-04-20T00:00:00.000Z";
 const CANONICAL = "https://bjj-app.net/.well-known/security.txt";
 

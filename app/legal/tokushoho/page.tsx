@@ -39,7 +39,7 @@ export default async function TokushohoPage() {
             value={t("tokushoho.values.phoneVal")}
             note={t("tokushoho.values.phoneNote")}
           />
-          <Row label={t("tokushoho.labels.email")} value="307239t777@gmail.com" />
+          <Row label={t("tokushoho.labels.email")} value="toshiki.terasawa.jp@gmail.com" />
 
           <hr className="border-white/10" />
 
