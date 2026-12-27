@@ -156,7 +156,7 @@ export async function POST(req: Request) {
           } else {
             // B2C Pro plan
             // z192: paid attribution (first-conversion only)
-            await supabase
+            const { error: attributionError } = await supabase
               .from("profiles")
               .update({
                 is_pro: true,
@@ -167,6 +167,7 @@ export async function POST(req: Request) {
               })
               .eq("id", userId)
               .is("paid_at", null);
+            if (attributionError) throw attributionError;
             // separately keep is_pro/customer_id synced on re-conversion
             const { error } = await supabase
               .from("profiles")
@@ -177,9 +178,9 @@ export async function POST(req: Request) {
               .eq("id", userId);
             if (error) {
               logger.error("stripe.webhook.b2c_upgrade_failed", { userId, customerId }, error as Error);
-            } else {
-              logger.info("stripe.webhook.b2c_upgraded", { userId, customerId, paidRef });
+              throw error;
             }
+            logger.info("stripe.webhook.b2c_upgraded", { userId, customerId, paidRef });
           }
         } else {
           logger.warn("stripe.webhook.checkout_no_user_id", { sessionId: session.id });
@@ -361,10 +362,11 @@ export async function POST(req: Request) {
         const customerId =
           typeof invoice.customer === "string" ? invoice.customer : null;
         if (customerId) {
-          await supabase
+          const { error } = await supabase
             .from("profiles")
             .update({ subscription_status: "active", is_pro: true })
             .eq("stripe_customer_id", customerId);
+          if (error) throw error;
           logger.info("stripe.webhook.invoice_paid", { customerId });
         }
         break;
