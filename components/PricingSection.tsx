@@ -8,9 +8,15 @@ import { trackEvent } from "@/lib/analytics";
 const STRIPE_MONTHLY_LINK = process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK || null;
 const STRIPE_ANNUAL_LINK = process.env.NEXT_PUBLIC_STRIPE_ANNUAL_LINK || null;
 
-export default function PricingSection({ userId }: { userId?: string | null }) {
+export default function PricingSection({
+  userId,
+  initialAnnual = false,
+}: {
+  userId?: string | null;
+  initialAnnual?: boolean;
+}) {
   const { t } = useLocale();
-  const [isAnnual, setIsAnnual] = useState(false);
+  const [isAnnual, setIsAnnual] = useState(initialAnnual);
   const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
 
   // Why: 未ログイン時に bare "/login" へ飛ばすと認証後 dashboard に着地し、
@@ -24,7 +30,9 @@ export default function PricingSection({ userId }: { userId?: string | null }) {
 
   const annualUrl = userId && STRIPE_ANNUAL_LINK
     ? `${STRIPE_ANNUAL_LINK}?client_reference_id=${userId}`
-    : LOGIN_RETURN_TO_PRICING;
+    : userId
+      ? LOGIN_RETURN_TO_PRICING
+      : `/login?next=${encodeURIComponent("/pricing?plan=annual")}`;
 
   const upgradeUrl = isAnnual ? annualUrl : monthlyUrl;
 

@@ -82,6 +82,26 @@ test.describe("Checkout / pricing funnel — revenue critical path", () => {
     expect(hasMonthly || hasAnnual, "/pricing should show monthly/annual labels").toBe(true);
   });
 
+  test("Annual login return keeps the plan and requires fresh consent", async ({ page }) => {
+    await gotoAndWait(page, "/pricing");
+    const pro = page.locator("#pricing");
+    const consent = pro.locator('input[type="checkbox"]');
+    const upgrade = pro.locator("a[aria-disabled]");
+    const annualLogin = "/login?next=%2Fpricing%3Fplan%3Dannual";
+
+    await pro.locator("button").click();
+    await consent.check();
+    await expect(upgrade).toHaveAttribute("href", annualLogin);
+
+    // Reopen the return path as a guest without contacting an auth provider.
+    await gotoAndWait(page, "/pricing?plan=annual");
+    await expect(consent).not.toBeChecked();
+    await expect(upgrade).toHaveAttribute("aria-disabled", "true");
+    await expect(upgrade).not.toHaveAttribute("href", /.+/);
+    await consent.check();
+    await expect(upgrade).toHaveAttribute("href", annualLogin);
+  });
+
   test("/pricing displays money-back guarantee or trial hint (trust signal)", async ({
     page,
   }) => {

@@ -286,7 +286,12 @@ const pricingJsonLd = {
   ],
 };
 
-export default async function PricingPage() {
+export default async function PricingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ plan?: string | string[] }>;
+}) {
+  const initialAnnual = (await searchParams).plan === "annual";
   const supabase = await createClient();
   const {
     data: { user },
@@ -363,7 +368,7 @@ export default async function PricingPage() {
         </section>
 
         {/* B2C tiers (Free + Pro, with monthly/annual toggle) */}
-        <PricingSection userId={user?.id ?? null} />
+        <PricingSection userId={user?.id ?? null} initialAnnual={initialAnnual} />
 
         {/* B2B Gym tier */}
         <section className="mt-12 max-w-2xl mx-auto">
