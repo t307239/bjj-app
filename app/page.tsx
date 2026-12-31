@@ -292,6 +292,15 @@ export default async function Home() {
           <p className="text-zinc-400 text-sm">
             {t("landing.heroSubtext")}
           </p>
+
+          <Link
+            href="/simulator?ref=home"
+            prefetch={false}
+            className="mt-3 inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/5 px-5 py-2 text-sm font-semibold text-emerald-300 hover:bg-emerald-400/10 transition-colors"
+          >
+            {t("landing.heroSimulator")}
+          </Link>
+
           {/* z208: 「登録なしで試す」 broken link 修正 (旧 /dashboard は auth 必須で
               redirect されてバイト&スイッチ状態だった)。
               Wiki = 実際の no-signup 体験 (1,500+ ページ無料閲覧)。
