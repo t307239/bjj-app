@@ -72,7 +72,7 @@ export default function SimulatorClient({
   const [isAnnual, setIsAnnual] = useState(false);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const offerRef = useRef<HTMLDivElement>(null);
-  const offerSentRef = useRef(false);
+  const sentOfferKeys = useRef(new Set<string>());
 
   const lockedScenarios = useMemo(
     () => SIM_SCENARIOS.filter((s) => isLocked(s, hasPro)),
@@ -83,18 +83,20 @@ export default function SimulatorClient({
     sendSimEvent("page_view", refSource);
   }, [refSource]);
 
-  // 有料の案内が画面に入ったら1回だけ数える（判断の線の「案内を見た人数」）
-  // Why: 案内は一覧画面にだけあるので、問題から一覧に戻ったときに付け直す
-  const isListView = play === null;
+  // The list and completed-scenario offers are separate placements. Keep the
+  // existing event types/ref; scenarioId marks a result placement (list omits it).
+  const resultScenarioId =
+    play?.chosen && play.chosen.next === undefined ? play.scenario.id : undefined;
+  const offerKey = play === null ? "list" : resultScenarioId;
   useEffect(() => {
     const el = offerRef.current;
-    if (!isListView || !el || lockedScenarios.length === 0 || offerSentRef.current) return;
+    if (!offerKey || !el || lockedScenarios.length === 0 || sentOfferKeys.current.has(offerKey)) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (offerSentRef.current) return;
-        if (entries.some((e) => e.isIntersecting)) {
-          offerSentRef.current = true;
-          sendSimEvent("offer_view", refSource);
+        if (sentOfferKeys.current.has(offerKey)) return;
+        if (entries.some((e) => e.isIntersecting && (!resultScenarioId || e.intersectionRatio >= 0.5))) {
+          sentOfferKeys.current.add(offerKey);
+          sendSimEvent("offer_view", refSource, resultScenarioId);
           observer.disconnect();
         }
       },
@@ -102,7 +104,7 @@ export default function SimulatorClient({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isListView, lockedScenarios.length, refSource]);
+  }, [offerKey, resultScenarioId, lockedScenarios.length, refSource]);
 
   const startScenario = useCallback(
     (scenario: SimScenario) => {
@@ -125,8 +127,8 @@ export default function SimulatorClient({
     setPlay({ ...play, stepId: play.chosen.next, chosen: null });
   };
 
-  const handleUnlock = async () => {
-    sendSimEvent("unlock_click", refSource);
+  const handleUnlock = async (scenarioId?: string) => {
+    sendSimEvent("unlock_click", refSource, scenarioId);
     if (!isLoggedIn) {
       // Wiki から来た人は登録元を wiki のまま残す（auth/callback が signup_source に保存）
       const fromWiki = refSource?.startsWith("wiki") ?? false;
@@ -140,7 +142,7 @@ export default function SimulatorClient({
     }
 
     setIsCheckingOut(true);
-    sendSimEvent("checkout_start", refSource);
+    sendSimEvent("checkout_start", refSource, scenarioId);
     try {
       const res = await fetchWithTimeout("/api/stripe/checkout", {
         method: "POST",
@@ -165,6 +167,55 @@ export default function SimulatorClient({
     }
     setIsCheckingOut(false);
   };
+
+  const renderOffer = (scenarioId?: string) =>
+    lockedScenarios.length > 0 && (
+      <div ref={offerRef} className={`rounded-2xl border border-yellow-500/30 bg-zinc-900 p-5 ${scenarioId ? "mt-4" : ""}`}>
+        <h2 className="text-base font-bold text-white mb-1">
+          {t("simulator.offerTitle", { n: SIM_TOTAL_SCENARIOS })}
+        </h2>
+        <p className="text-sm text-zinc-400 mb-3">{t("simulator.offerBody")}</p>
+        <ul className="mb-4 text-sm text-zinc-300 space-y-1">
+          {lockedScenarios.map((s) => (
+            <li key={s.id}>🔒 {s.title}</li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2 mb-2">
+          <span className={`text-xs ${!isAnnual ? "text-white font-semibold" : "text-zinc-400"}`}>{t("proModal.monthly")}</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isAnnual}
+            aria-label={t("proModal.togglePlan")}
+            onClick={() => setIsAnnual((v) => !v)}
+            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${isAnnual ? "bg-emerald-600" : "bg-zinc-600"}`}
+          >
+            <span className={`inline-block h-3 w-3 rounded-full bg-white shadow transition-transform ${isAnnual ? "translate-x-5" : "translate-x-1"}`} />
+          </button>
+          <span className={`text-xs ${isAnnual ? "text-white font-semibold" : "text-zinc-400"}`}>{t("proModal.annual")}</span>
+        </div>
+        {/* Why: 価格の文言は pro.* を使い、Stripe の価格を変える日に1か所で直せるようにする */}
+        <p className={`text-white font-bold text-sm ${scenarioId ? "mb-4" : ""}`}>
+          {isAnnual ? t("pro.annualPrice") : t("pro.monthlyPrice")}
+        </p>
+        {!scenarioId && <p className="text-emerald-300 text-xs mb-4">{t("pro.trialBadge")}</p>}
+
+        <button
+          type="button"
+          onClick={() => handleUnlock(scenarioId)}
+          disabled={isCheckingOut}
+          className="w-full bg-yellow-500 hover:bg-yellow-400 disabled:opacity-60 text-black font-semibold py-3 rounded-xl min-h-[44px]"
+        >
+          {isCheckingOut
+            ? t("common.loading")
+            : isLoggedIn
+              ? t("simulator.unlock")
+              : t("simulator.unlockSignIn")}
+        </button>
+        <p className="text-xs text-zinc-500 mt-2">{t("simulator.offerNote")}</p>
+      </div>
+    );
 
   // ── 局面を解いている画面 ─────────────────────────────────────
   if (play) {
@@ -247,6 +298,7 @@ export default function SimulatorClient({
             )}
           </div>
         )}
+        {ended && renderOffer(play.scenario.id)}
       </main>
     );
   }
@@ -275,53 +327,7 @@ export default function SimulatorClient({
         ))}
       </ul>
 
-      {lockedScenarios.length > 0 && (
-        <div ref={offerRef} className="rounded-2xl border border-yellow-500/30 bg-zinc-900 p-5">
-          <h2 className="text-base font-bold text-white mb-1">
-            {t("simulator.offerTitle", { n: SIM_TOTAL_SCENARIOS })}
-          </h2>
-          <p className="text-sm text-zinc-400 mb-3">{t("simulator.offerBody")}</p>
-          <ul className="mb-4 text-sm text-zinc-300 space-y-1">
-            {lockedScenarios.map((s) => (
-              <li key={s.id}>🔒 {s.title}</li>
-            ))}
-          </ul>
-
-          <div className="flex items-center gap-2 mb-2">
-            <span className={`text-xs ${!isAnnual ? "text-white font-semibold" : "text-zinc-400"}`}>{t("proModal.monthly")}</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={isAnnual}
-              aria-label={t("proModal.togglePlan")}
-              onClick={() => setIsAnnual((v) => !v)}
-              className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${isAnnual ? "bg-emerald-600" : "bg-zinc-600"}`}
-            >
-              <span className={`inline-block h-3 w-3 rounded-full bg-white shadow transition-transform ${isAnnual ? "translate-x-5" : "translate-x-1"}`} />
-            </button>
-            <span className={`text-xs ${isAnnual ? "text-white font-semibold" : "text-zinc-400"}`}>{t("proModal.annual")}</span>
-          </div>
-          {/* Why: 価格の文言は pro.* を使い、Stripe の価格を変える日に1か所で直せるようにする */}
-          <p className="text-white font-bold text-sm">
-            {isAnnual ? t("pro.annualPrice") : t("pro.monthlyPrice")}
-          </p>
-          <p className="text-emerald-300 text-xs mb-4">{t("pro.trialBadge")}</p>
-
-          <button
-            type="button"
-            onClick={handleUnlock}
-            disabled={isCheckingOut}
-            className="w-full bg-yellow-500 hover:bg-yellow-400 disabled:opacity-60 text-black font-semibold py-3 rounded-xl min-h-[44px]"
-          >
-            {isCheckingOut
-              ? t("common.loading")
-              : isLoggedIn
-                ? t("simulator.unlock")
-                : t("simulator.unlockSignIn")}
-          </button>
-          <p className="text-xs text-zinc-500 mt-2">{t("simulator.offerNote")}</p>
-        </div>
-      )}
+      {renderOffer()}
     </main>
   );
 }
