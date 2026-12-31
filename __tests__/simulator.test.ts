@@ -64,6 +64,18 @@ describe("simulator events", () => {
     expect(SimEventBodySchema.safeParse({ type: "offer_view", anonId, ref: "wiki_sim" }).success).toBe(true);
   });
 
+  it("keeps list events compatible and accepts a scenario id on result offers", () => {
+    for (const type of ["offer_view", "unlock_click", "checkout_start"] as const) {
+      const list = SimEventBodySchema.parse({ type, anonId, ref: "wiki_sim" });
+      expect(list.scenarioId).toBeUndefined();
+      const result = SimEventBodySchema.parse({
+        type, anonId, ref: "wiki_sim", scenarioId: "closed_guard_attack",
+      });
+      expect(result.scenarioId).toBe("closed_guard_attack");
+      expect(result.ref).toBe("wiki_sim");
+    }
+  });
+
   it("rejects unknown types and non-uuid ids", () => {
     expect(SimEventBodySchema.safeParse({ type: "hack", anonId }).success).toBe(false);
     expect(SimEventBodySchema.safeParse({ type: "page_view", anonId: "abc" }).success).toBe(false);
