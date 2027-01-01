@@ -11,17 +11,17 @@ const SIMULATOR_META = {
   en: {
     title: "Sparring Simulator Pro",
     description:
-      "Solve BJJ positions that branch on your opponent's reaction. Replay only the moments you got wrong.",
+      "Choose your next move in two free BJJ scenarios without signing up, and see feedback for each choice.",
   },
   ja: {
     title: "スパーリングシミュレーター Pro",
     description:
-      "相手の反応で分かれる柔術の局面を解く。間違えた場面だけをもう一度。",
+      "柔術の無料2局面で次の一手を選び、選択に応じた解説を確認。登録不要（問題と解説は英語）。",
   },
   pt: {
     title: "Simulador de Sparring Pro",
     description:
-      "Resolva posições de BJJ que mudam conforme a reação do oponente. Repita só os momentos em que errou.",
+      "Escolha sua próxima ação em dois cenários gratuitos de BJJ, sem cadastro, e veja o feedback de cada escolha. Cenários e feedback em inglês.",
   },
 } as const;
 
